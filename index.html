@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة معدل الثانوي</title>
+<meta name="claude:search" content="حاسبة معدل لتلاميذ الثانوي تقبل العلامة ثابتة أو محصورة بين قيمتين، مع المعاملات، وتعرض أعلى وأدنى ومتوسط المعدل المتوقع.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfcff;--card:#fff;--ink:#18306b;--mute:#5d6b8f;--line:#d5def5;--red:#d63a4a;--green:#177a55;--head:#eaf0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101626;--card:#182036;--ink:#e3e9ff;--mute:#9aa7cc;--line:#2c3759;--red:#ff7683;--green:#55cf9f;--head:#222c4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101626;--card:#182036;--ink:#e3e9ff;--mute:#9aa7cc;--line:#2c3759;--red:#ff7683;--green:#55cf9f;--head:#222c4a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;background:var(--bg)}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.8rem;margin:8px 0}
+p{margin:6px 0;color:var(--mute);line-height:1.6}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 2px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--red)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:760px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:center;background:var(--card)}
+th{background:var(--head);font-size:.9rem;position:sticky;top:0}
+th:first-child,td:first-child{position:sticky;right:0;z-index:1;width:112px;min-width:112px;text-align:right;font-weight:800;font-size:.92rem;border-left:1px solid var(--line)}
+th:first-child{background:var(--head)}
+td input{width:100%;text-align:center;display:block}
+td.c input{border-color:var(--red)}
+.lab{display:flex;align-items:center;gap:3px;font-size:.78rem;color:var(--mute)}
+.lab+.lab{margin-top:4px}
+.lab span{width:22px;text-align:right;flex:none}
+.lab input{flex:1;width:100%}
+.pr{display:flex;gap:6px;align-items:center;margin-top:8px}
+.pr b{width:76px;flex:none;font-size:.9rem}
+.pr .lab{flex:1}
+.pr .lab+.lab{margin-top:0}
+.pr button{padding:6px 10px}
+table.sm{min-width:0}
+table.sm th:first-child,table.sm td:first-child{width:auto;min-width:0;position:static}
+.sub{font-size:.8rem;color:var(--mute);font-weight:400}
+footer{display:flex;justify-content:center;margin:26px 0 12px;direction:ltr}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 1rem/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);border:1.5px solid var(--ink);border-radius:10px;padding:7px 12px}
+.logo svg{width:22px;height:22px}
+button{cursor:pointer}
+.main{background:var(--ink);color:var(--bg);font-weight:800;width:100%;padding:12px;margin-top:4px}
+.wide{width:100%;padding:10px;margin-top:10px}
+.err{color:var(--red);font-weight:500}
+.res{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+.res b{display:block;font-size:1.7rem;font-weight:800}
+.res .hi{color:var(--green)}.res .lo{color:var(--red)}
+select{width:100%;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>حاسبة معدل الثانوي</h1>
+<p>اكتب <b>المعامل</b> فقط للمواد التي تدرسها، واترك معامل المادة غير المعنية فارغًا. في كل خانة علامة: إذا كانت معروفة اكتبها في «من» فقط، وإذا كنت غير متأكد اكتب الحصر في «من» و«إلى». المطلوب لكل مادة: التقويم المستمر والفرض 1 والاختبار، أما الأعمال التطبيقية والفرض 2 فاكتبهما إن وُجدا.</p>
+<div class="box">
+<label for="f">طريقة حساب معدل المادة</label>
+<select id="f">
+<option value="a">(التقويم + الأعمال التطبيقية + معدل الفروض + 2 × الاختبار) ÷ (عدد المملوء + 2)</option>
+<option value="b">(متوسط المملوء من التقويم والأعمال التطبيقية والفروض + 2 × الاختبار) ÷ 3</option>
+</select>
+</div>
+<div class="wrap"><table><thead><tr><th>المادة</th><th>المعامل</th><th>التقويم المستمر</th><th>الأعمال التطبيقية <span class="sub">(اختياري)</span></th><th>الفرض 1</th><th>الفرض 2 <span class="sub">(اختياري)</span></th><th>الاختبار</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box"><b>المشاريع</b><p class="sub">كل نقطة فوق 10 في المشروع تُضاف مباشرة إلى مجموع النقاط.</p><div id="proj"></div><button class="wide" id="addp">+ أضف مشروعًا</button></div>
+<button class="main" id="go">احسب المعدل</button>
+<div id="out" aria-live="polite"></div>
+<button class="wide" id="reset">مسح الكل</button>
+<footer><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg>Dev:mine</span></footer>
+</main>
+<script>
+const KEY='moyenne-v3',$=i=>document.getElementById(i);
+const MARKS=[['t','التقويم المستمر'],['w','الأعمال التطبيقية'],['f1','الفرض 1'],['f2','الفرض 2'],['e','الاختبار']];
+const NAMES=['اللغة العربية','اللغة الفرنسية','اللغة الإنجليزية','الرياضيات','الاجتماعيات','العلوم الإسلامية','علوم الطبيعة والحياة','العلوم الفيزيائية','التكنولوجيا','التسيير والاقتصاد','المحاسبة','القانون','الفلسفة','لغة أجنبية ثالثة','الرياضة','الرسم','الموسيقى'];
+const fresh=()=>NAMES.map(n=>({n}));
+let data=fresh(),projects=[{}],armed=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.data&&s.data.length===NAMES.length){data=s.data;if(Array.isArray(s.p)&&s.p.length)projects=s.p;if(s.f==='a'||s.f==='b')$('f').value=s.f}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({data,p:projects,f:$('f').value}))}catch(e){}}
+function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);if(parent)parent.appendChild(e);return e}
+function field(td,s,k,ph,label){
+  const box=ph?el('label',{className:'lab'},td):td;
+  if(ph)el('span',{textContent:ph},box);
+  const i=el('input',{value:s[k]||'',placeholder:''},box);
+  i.setAttribute('aria-label',label);i.inputMode='decimal';
+  i.oninput=()=>{s[k]=i.value;$('out').textContent='';save()};
+}
+function draw(){
+  const tb=$('rows');tb.textContent='';
+  data.forEach(s=>{
+    const tr=el('tr',{},tb);
+    el('td',{textContent:s.n},tr);
+    field(el('td',{className:'c'},tr),s,'c','','معامل '+s.n);
+    MARKS.forEach(([k,name])=>{
+      const td=el('td',{},tr);
+      field(td,s,k+'a','من',name+' '+s.n+' من');
+      field(td,s,k+'b','إلى',name+' '+s.n+' إلى');
+    });
+  });
+}
+function drawProj(){
+  const p=$('proj');p.textContent='';
+  projects.forEach((q,x)=>{
+    const d=el('div',{className:'pr'},p);
+    el('b',{textContent:'المشروع '+String(x+1).padStart(2,'0')},d);
+    field(d,q,'a','من','مشروع '+(x+1)+' من');
+    field(d,q,'b','إلى','مشروع '+(x+1)+' إلى');
+    if(projects.length>1){const r=el('button',{textContent:'✕'},d);r.setAttribute('aria-label','حذف المشروع');r.onclick=()=>{projects.splice(x,1);$('out').textContent='';save();drawProj()}}
+  });
+}
+const num=v=>{v=String(v||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٫،]/g,'.');return v===''?null:Number(v)};
+function range(s,k,name){
+  let a=num(s[k+'a']),b=num(s[k+'b']);
+  if(a===null&&b===null)return null;
+  if(a===null)a=b; if(b===null)b=a;
+  if(![a,b].every(v=>v>=0&&v<=20))throw `${s.n} (${name}): العلامة يجب أن تكون بين 0 و20`;
+  return [Math.min(a,b),Math.max(a,b)];
+}
+function calc(){
+  let lo=0,hi=0,coef=0;const subs=[];
+  for(const s of data){
+    const c=num(s.c);
+    if(c===null)continue;
+    if(!(c>0))throw `${s.n}: المعامل غير صحيح`;
+    const m=Object.fromEntries(MARKS.map(([k,n])=>[k,range(s,k,n)])),fr=[m.f1,m.f2].filter(Boolean);
+    if(!m.t||!m.f1||!m.e)throw `${s.n}: أدخل التقويم المستمر والفرض 1 والاختبار`;
+    const avg=i=>{
+      const f=fr.length?fr.reduce((t,v)=>t+v[i],0)/fr.length:null;
+      const parts=[m.t&&m.t[i],m.w&&m.w[i],f].filter(v=>v!==null&&v!==undefined&&v!==false);
+      const sum=parts.reduce((t,v)=>t+v,0);
+      return $('f').value==='a'?(sum+2*m.e[i])/(parts.length+2):(sum/parts.length+2*m.e[i])/3;
+    };
+    const a=avg(0),b=avg(1);
+    subs.push({n:s.n,c,min:a,max:b,mid:(a+b)/2});
+    lo+=a*c;hi+=b*c;coef+=c;
+  }
+  let bl=0,bh=0;
+  projects.forEach((q,x)=>{
+    const r=range({n:'المشروع '+(x+1),a:q.a,b:q.b},'','المشروع');
+    if(r){bl+=Math.max(0,r[0]-10);bh+=Math.max(0,r[1]-10)}
+  });
+  if(!coef)throw 'اكتب معامل مادة واحدة على الأقل وعلاماتها';
+  const min=Math.max(0,(lo+bl)/coef-0.05),max=Math.min(20,(hi+bh)/coef+0.05);
+  return {min,max,mid:(min+max)/2,subs,bl,bh};
+}
+$('go').onclick=()=>{
+  const o=$('out');o.textContent='';
+  try{
+    const r=calc(),box=el('div',{className:'box'},o),g=el('div',{className:'res'},box);
+    [['أعلى معدل',r.max,'hi'],['المتوسط',r.mid,''],['أدنى معدل',r.min,'lo']].forEach(([t,v,c])=>{
+      const d=el('div',{className:c},g);el('span',{textContent:t},d);el('b',{textContent:v.toFixed(2)},d);
+    });
+    el('p',{textContent:'المعدل العام',className:'sub'},box).style.cssText='margin:0 0 6px;font-weight:800';
+    box.insertBefore(box.lastChild,g);
+    const w=el('div',{className:'wrap'},o),t=el('table',{className:'sm'},w);
+    t.innerHTML='<thead><tr><th>المادة</th><th>الأدنى</th><th>المتوسط</th><th>الأعلى</th></tr></thead>';
+    const tb=el('tbody',{},t);
+    r.subs.forEach(x=>{const tr=el('tr',{},tb);[x.n,x.min,x.mid,x.max].forEach((v,j)=>el('td',{textContent:j?v.toFixed(2):v},tr))});
+    el('p',{textContent:'علامات المواد أعلاه بدون هامش ±0.05.'},o);
+    if(r.bh>0)el('p',{textContent:`نقاط المشاريع المضافة إلى مجموع النقاط: من ${r.bl.toFixed(2)} إلى ${r.bh.toFixed(2)}`},box);
+    el('p',{textContent:'المعدل العام يشمل هامش +0.05 للأعلى و−0.05 للأدنى. المواد بدون معامل لا تُحسب. كل عمود يُحسب منفصلًا ولا يُحسب إلا إذا ملأته.'},box);
+  }catch(e){el('p',{className:'box err',textContent:String(e)},o)}
+  o.scrollIntoView({block:'nearest'});
+};
+$('addp').onclick=()=>{projects.push({});save();drawProj()};
+$('f').onchange=()=>{$('out').textContent='';save()};
+$('reset').onclick=()=>{
+  const b=$('reset');
+  if(!armed){armed=true;b.textContent='اضغط مرة أخرى لتأكيد المسح';setTimeout(()=>{armed=false;b.textContent='مسح الكل'},3000);return}
+  armed=false;b.textContent='مسح الكل';data=fresh();projects=[{}];$('out').textContent='';save();draw();drawProj();
+};
+draw();drawProj();
+</script>
+</body>
+</html>
